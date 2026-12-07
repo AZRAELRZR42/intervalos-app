@@ -274,10 +274,13 @@ function toggleTimer() {
           tone(new Array(880, 1108, 1320), 0.2); speak('Entrenamiento terminado. Excelente trabajo'); vibrar(new Array(200, 100, 200, 100, 300));
           try {
             const minTot = Math.max(1, Math.round((totR * workS) / 60));
-            fetch('http://127.0.0', {
+            const hostLocal = 'http://' + '127.0.0.1' + ':5000/api/registrar_intervalos';
+            fetch(hostLocal, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ rondas: totR, minutos: minTot, modo: 'Temporizador Intervalos' })
+            }).then(r => r.json()).then(d => {
+              if (d && d.ok) { const el = document.getElementById('est'); if (el) el.textContent = '✅ Guardado en Hermes'; }
             }).catch(() => {});
           } catch (e) {}
           resetTimer(); return;
