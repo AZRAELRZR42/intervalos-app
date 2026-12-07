@@ -272,18 +272,17 @@ function toggleTimer() {
           tone(new Array(880, 1320), 0.2); speak('Ronda ' + round); vibrar(200);
         } else {
           tone(new Array(880, 1108, 1320), 0.2); speak('Entrenamiento terminado. Excelente trabajo'); vibrar(new Array(200, 100, 200, 100, 300));
+          
+          resetTimer();
           try {
             const minTot = Math.max(1, Math.round((totR * workS) / 60));
-            const hostLocal = 'http://' + '127.0.0.1' + ':5000/api/registrar_intervalos';
-            fetch(hostLocal, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ rondas: totR, minutos: minTot, modo: 'Temporizador Intervalos' })
-            }).then(r => r.json()).then(d => {
+            const qs = '?rondas=' + totR + '&minutos=' + minTot;
+            const uLocal = window.location.hostname.includes('127.') ? '/api/registrar_intervalos' : ('http://' + 'localhost' + ':5000/api/registrar_intervalos');
+            fetch(uLocal + qs).then(r => r.json()).then(d => {
               if (d && d.ok) { const el = document.getElementById('est'); if (el) el.textContent = '✅ Guardado en Hermes'; }
-            }).catch(() => {});
+            }).catch(() => { const img = new Image(); img.src = uLocal + qs; });
           } catch (e) {}
-          resetTimer(); return;
+          return;
         }
       }
     }
