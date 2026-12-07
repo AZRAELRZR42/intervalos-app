@@ -275,7 +275,7 @@ function toggleTimer() {
           
           resetTimer();
           try {
-            const minTot = Math.max(1, Math.round((totR * workS) / 60));
+            const segTot = (totR * workS) + (Math.max(0, totR - 1) * (typeof restS !== 'undefined' ? restS : 0)); const minTot = Math.max(1, Math.round(segTot / 60));
             const qs = '?rondas=' + totR + '&minutos=' + minTot;
             const uLocal = window.location.hostname.includes('127.') ? '/api/registrar_intervalos' : ('http://' + 'localhost' + ':5000/api/registrar_intervalos');
             fetch(uLocal + qs).then(r => r.json()).then(d => {
